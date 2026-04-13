@@ -12,6 +12,8 @@
 # Workaround: set the environment variable CAVEMAN_MODE=1 in your shell
 # (e.g. in ~/.zshrc) to force the badge on, or unset it to hide it.
 
+export LC_ALL=C.UTF-8
+
 input=$(cat)
 
 # ---------------------------------------------------------------------------
