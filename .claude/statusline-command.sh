@@ -45,14 +45,15 @@ FG_LIGHT="\033[38;2;205;214;244m"
 
 RESET="\033[0m"
 
-# Nerd Font glyphs (explicit escapes to avoid byte corruption)
-ICON_FOLDER=$'\uf07b'        #
-ICON_GIT=$'\ue725'           #
-SEP_RIGHT=$'\ue0b0'          #  powerline right arrow
-CAP_LEFT=$'\ue0b6'           #  powerline left round cap
-CAP_RIGHT=$'\ue0b4'          #  powerline right round cap
-ICON_ARCH=$'\uf303'          #  arch (nf-linux-archlinux)
-ICON_CLOCK=$'\uf017'         #  clock
+# Nerd Font glyphs — emitted as raw UTF-8 bytes via printf so the script works
+# on bash 3.2 (macOS default), which does not expand $'\uXXXX' escapes.
+ICON_FOLDER=$(printf '\xef\x81\xbb')   # U+F07B folder
+ICON_GIT=$(printf '\xee\x9c\xa5')      # U+E725 git branch
+SEP_RIGHT=$(printf '\xee\x82\xb0')     # U+E0B0 powerline right arrow
+CAP_LEFT=$(printf '\xee\x82\xb6')      # U+E0B6 powerline left round cap
+CAP_RIGHT=$(printf '\xee\x82\xb4')     # U+E0B4 powerline right round cap
+ICON_ARCH=$(printf '\xef\x8c\x83')     # U+F303 arch (nf-linux-archlinux)
+ICON_CLOCK=$(printf '\xef\x80\x97')    # U+F017 clock
 
 # ---------------------------------------------------------------------------
 # Data extraction
