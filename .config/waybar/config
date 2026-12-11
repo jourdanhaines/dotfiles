@@ -80,7 +80,7 @@
   },
 
   "custom/cputemp": {
-    "exec": "$HOME/.config/waybar/scripts/cputemp.sh",
+    "exec": "$HOME/.config/waybar/scripts/temp.sh cpu",
     "format": " {}",
     "return-type": "json",
     "interval": 2,
