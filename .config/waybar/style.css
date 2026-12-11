@@ -171,22 +171,26 @@ window#waybar {
   border-radius: 4px;
 }
 
-/* --- Workspaces: plain numbers, active one in a white rounded square --- */
+/* --- Workspaces: every number in a 20px rounded square; active filled, others outlined --- */
 #workspaces {
   margin: 0 4px;
   padding: 0;
 }
 
+/* Same 1px border in every state keeps filled and outlined badges pixel-identical */
 #workspaces button {
   all: unset;
   min-width: 18px;
   min-height: 18px;
   margin: 5px 2px;
   padding: 0;
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
   background-color: transparent;
-  transition: background-color 120ms ease-in-out, color 120ms ease-in-out;
+  transition: background-color 120ms ease-in-out, color 120ms ease-in-out, border-color 120ms ease-in-out;
 }
 
 #workspaces button label {
@@ -196,24 +200,27 @@ window#waybar {
 
 #workspaces button:hover {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 /* Each bar lists its own monitor's workspaces; the one it shows is "visible" */
 #workspaces button.visible,
 #workspaces button.active {
   color: #121214;
+  border-color: #ffffff;
   background-color: #ffffff;
-  font-weight: 600;
 }
 
 #workspaces button.urgent {
   color: #ff453a;
+  border-color: #ff453a;
 }
 
 #workspaces button.visible.urgent,
 #workspaces button.active.urgent {
   color: #ffffff;
+  border-color: #ff453a;
   background-color: #ff453a;
 }
 
