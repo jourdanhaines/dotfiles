@@ -1,5 +1,5 @@
 #!/bin/bash
-# Claude usage for waybar. `status` emits module JSON (session% / weekly%);
+# Claude usage for waybar. `status` emits module JSON (weekly% in the bar, full breakdown in the tooltip);
 # `notify` fetches fresh data and shows a dunst breakdown of every limit.
 # Reads the Claude Code OAuth token; never refreshes it (Claude Code owns rotation).
 
@@ -110,10 +110,10 @@ breakdown() {
     printf "<span font_desc='%s'>%s</span>" "$FONT" "$body"
 }
 
-# Worst severity of session + weekly_all; falls back to percent thresholds.
+# Severity of the weekly_all limit shown in the bar; falls back to percent thresholds.
 severity_class() {
     jq -r '
-        [.limits[] | select(.kind == "session" or .kind == "weekly_all")
+        [.limits[] | select(.kind == "weekly_all")
          | (if .severity == "critical" or .percent >= 90 then 2
             elif .severity == "warning" or .percent >= 75 then 1
             else 0 end)]
@@ -134,18 +134,17 @@ status() {
     elif [ -r "$CACHE" ]; then
         cls="stale"
     else
-        emit "-- / --" "$FETCH_ERR" "error" 0
+        emit "--%" "$FETCH_ERR" "error" 0
         return
     fi
     json=$(<"$CACHE")
-    local session weekly
-    session=$(jq -r '[.limits[] | select(.kind == "session") | .percent][0] // 0' <<< "$json")
+    local weekly
     weekly=$(jq -r '[.limits[] | select(.kind == "weekly_all") | .percent][0] // 0' <<< "$json")
     [ -z "$cls" ] && cls=$(severity_class "$json")
     local tip
     tip=$(breakdown "$json")
     [ "$cls" = "stale" ] && tip+=$'\n\n'"<span foreground='${DIM}'>$(printf '%s' "$FETCH_ERR" | esc)</span>"
-    emit "${session}% / ${weekly}%" "$tip" "$cls" "$weekly"
+    emit "${weekly}%" "$tip" "$cls" "$weekly"
 }
 
 notify() {
