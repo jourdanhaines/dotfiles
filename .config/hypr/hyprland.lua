@@ -34,8 +34,9 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("nm-applet")
     hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("discord")
-    hl.exec_cmd("zen-browser")
+    -- Launch-only placement on HDMI-A-1; later windows of these apps open normally
+    hl.exec_cmd("discord",     { workspace = "2 silent" })
+    hl.exec_cmd("zen-browser", { workspace = "2 silent" })
     -- XWayland games center on the X primary output; make it the gaming monitor
     hl.exec_cmd("xrandr --output DP-1 --primary")
     hl.exec_cmd("steam -silent")
@@ -218,6 +219,11 @@ hl.config({
             natural_scroll = false,
         },
     },
+
+    -- Start with cursor and focus on the gaming monitor instead of monitor ID 0
+    cursor = {
+        default_monitor = "DP-1",
+    },
 })
 
 -- See https://wiki.hypr.land/Configuring/Gestures
@@ -312,6 +318,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- See https://wiki.hypr.land/Configuring/Window-Rules/ for more
 -- See https://wiki.hypr.land/Configuring/Workspace-Rules/ for workspace rules
+
+-- Pin the starting workspaces: 1 on the gaming monitor, 2 on the top monitor
+hl.workspace_rule({ workspace = "1", monitor = "DP-1",     default = true })
+hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", default = true })
 
 -- Example windowrules that are useful
 hl.window_rule({
