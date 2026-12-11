@@ -20,8 +20,6 @@
     "network",
     "tray",
     "pulseaudio",
-    "backlight",
-    "battery",
   ],
 
   "hyprland/workspaces": {
