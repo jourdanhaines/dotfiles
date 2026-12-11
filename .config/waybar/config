@@ -1,22 +1,23 @@
 {
   "layer": "top",
   "position": "top",
+  "height": 30,
+  // Exclusive zone 20px + hyprland gaps_out 20 leaves a 10px gap, matching the gap between tiled windows
   "margin-bottom": -10,
-  "spacing" : 0,
+  "spacing": 0,
 
   "modules-left": [
-      "hyprland/workspaces",
-      "custom/uptime",
-      "cpu",
-      "custom/cputemp",
-      "custom/nvidia",
-      "memory",
-      "custom/ramtemp",
-      "custom/disk",
-      "custom/ssdtemp"
+    "custom/cpuname",
+    "cpu",
+    "custom/cputemp",
+    "custom/nvidia",
+    "memory",
+    "custom/ramtemp",
+    "custom/disk",
+    "custom/ssdtemp"
   ],
 
-  "modules-center": ["clock", "custom/weather"],
+  "modules-center": ["hyprland/workspaces", "hyprland/window"],
 
   "modules-right": [
     "custom/claude",
@@ -24,14 +25,21 @@
     "network",
     "tray",
     "pulseaudio",
+    "custom/weather",
+    "clock",
+    "custom/time"
   ],
 
   "hyprland/workspaces": {
-    "format": "{name}: {icon}",
-    "format-icons": {
-      "active": "",
-      "default": ""
-    }
+    "format": "{name}",
+    "all-outputs": false
+  },
+
+  "hyprland/window": {
+    "icon-size": 14,
+    "format": "{title}",
+    "max-length": 60,
+    "separate-outputs": true
   },
 
   "bluetooth": {
@@ -61,8 +69,15 @@
   "clock": {
     "timezone": "Australia/Hobart",
     "tooltip": false,
-    "format": "{:%H:%M:%S  |  %a %d}",
-    "interval": 1
+    "format": "{:%a %d}"
+  },
+
+  // Seconds clock; one long-running feed per bar, tooltip shows uptime
+  "custom/time": {
+    "icon-size": 14,
+    "exec": "$HOME/.config/waybar/scripts/clock.sh",
+    "return-type": "json",
+    "format": "{}"
   },
 
   "network": {
@@ -75,64 +90,73 @@
 
  },
 
+  // Custom and window modules reserve their unused app-icon height (24px by default); keep it under the text height
+  "custom/cpuname": {
+    "icon-size": 14,
+    "exec": "$HOME/.config/waybar/scripts/cpuname.sh",
+    "interval": "once",
+    "format": " {}",
+    "tooltip": false,
+    "on-click": "ghostty -e htop"
+  },
+
+  // Single-digit usage is padded with a figure space, digit-wide under tabular figures
   "cpu": {
     "interval": 1,
-    "format": "  {icon0}{icon1}{icon2}{icon3} {usage:>2}%",
+    "format": "{icon0}{icon1}{icon2}{icon3} {usage:\u2007>2}%",
     "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
     "on-click": "ghostty -e htop"
   },
 
   "custom/cputemp": {
+    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh cpu",
-    "format": " {}",
+    "format": "({})",
     "return-type": "json",
     "interval": 2,
     "on-click": "ghostty -e htop"
   },
 
     "custom/nvidia": {
-       "exec": "$HOME/.config/waybar/scripts/gpu.sh",
-       "format": "  {}",
-        "interval": 2,
-        "on-click": "ghostty -e nvtop"
-    },
+    "icon-size": 14,
+    "exec": "$HOME/.config/waybar/scripts/gpu.sh",
+    "format": "<span color='#76b900'>󰢮</span> {}",
+    "interval": 2,
+    "on-click": "ghostty -e nvtop"
+  },
 
   "memory": {
     "interval": 30,
-    "format": "  {used:0.1f}G/{total:0.1f}G",
+    "format": " {used:0.1f}G/{total:0.1f}G",
     "tooltip-format": "Memory"
   },
 
   "custom/ramtemp": {
+    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh ram",
-    "format": " {}",
+    "format": "({})",
     "return-type": "json",
     "interval": 5
   },
 
   "custom/disk": {
+    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/disk.sh",
-    "format": "󰋊  {}",
+    "format": "󰋊 {}",
     "return-type": "json",
     "interval": 30
   },
 
   "custom/ssdtemp": {
+    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh ssd",
-    "format": " {}",
+    "format": "({})",
     "return-type": "json",
     "interval": 5
   },
 
-  "custom/uptime": {
-    "format": "{}",
-    "format-icon": [""], 
-    "tooltip": false,
-    "interval": 1600,
-    "exec": "$HOME/.config/waybar/scripts/uptime.sh"
-  },
-
   "custom/claude": {
+    "icon-size": 14,
     "format": "{}",
     "return-type": "json",
     "interval": 300,
@@ -148,7 +172,7 @@
   },
   
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
+    "format": "{icon} {volume}%",
     "format-muted": "",
     "format-icons": {
       "default": ["", "", " "]
@@ -184,7 +208,8 @@
   
 
   "custom/weather": {
-    "format": "  |  {}",
+    "icon-size": 14,
+    "format": "{}",
     "tooltip": false,
     "interval": 600,
     "signal": 8,

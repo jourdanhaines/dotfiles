@@ -25,6 +25,8 @@ if [ -z "$NAME" ] || [ -z "$UTIL" ] || [ -z "$TEMP" ]; then
   echo "GPU N/A"
   exit 0
 fi
+# Pad single-digit load with a figure space (digit-wide under tabular figures) so the bar doesn't jitter
+(( UTIL < 10 )) && UTIL=$'\xe2\x80\x87'"$UTIL"
 BASE="$NAME ${UTIL}% ${TEMP}°C"
 
 # Max hotspot since boot; tmpfs so it clears on reboot
