@@ -21,7 +21,8 @@
 #custom-uptime,
 #memory,
 #custom-nvidia,
-#cpu {
+#cpu,
+#custom-cputemp {
   background-color: #1a1b26;
   padding: 0.3rem 0.7rem;
   margin: 5px 0px; /* 5px top/bottom margin, 0px left/right (base for individual control) */
@@ -43,10 +44,26 @@
   margin-right: 5px; /* Spacing after the uptime module */
 }
 
+/* cpu + cputemp join into one pill; cputemp's " {}" format supplies the gap */
+#cpu {
+  margin-right: 0px;
+  padding-right: 0px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+
+#custom-cputemp {
+  padding-left: 0px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  box-shadow: 3px 1px 3px rgba(0, 0, 0, 0.1); /* offset so the blur doesn't bleed onto #cpu */
+}
+
 /* Simple Hover effects for individual left modules - BRIGHTER COLOR */
 #custom-uptime:hover,
 #custom-nvidia:hover,
-#cpu:hover {
+#cpu:hover,
+#custom-cputemp:hover {
   background-color: rgb(41, 42, 53); /* Brighter highlight */
 }
 
@@ -172,8 +189,12 @@
 #custom-uptime {
   color: #babbf1;
 }
-#cpu {
+#cpu,
+#custom-cputemp {
   color: #c6d0f5;
+}
+#custom-cputemp.critical {
+  color: #e78284;
 }
 
 #clock {
