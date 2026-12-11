@@ -91,15 +91,16 @@
   "custom/cpuname": {
     "exec": "$HOME/.config/waybar/scripts/cpuname.sh",
     "interval": "once",
-    "format": " {}",
+    "format": "\u2002{}",
     "tooltip": false,
     "on-click": "ghostty -e htop"
   },
 
-  // Single-digit usage is padded with a figure space, digit-wide under tabular figures
+  // Fixed-width label (min-width in style.css) centred so usage going 1->2 digits never moves neighbours
   "cpu": {
     "interval": 1,
-    "format": "{icon0}{icon1}{icon2}{icon3} {usage:\u2007>2}%",
+    "format": "{icon0}{icon1}{icon2}{icon3}\u2002{usage}%",
+    "align": 0.5,
     "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
     "on-click": "ghostty -e htop"
   },
@@ -112,16 +113,17 @@
     "on-click": "ghostty -e htop"
   },
 
+  // Card glyph is drawn larger to match the other icons; line_height/rise keep the label's line box and baseline unchanged
     "custom/nvidia": {
     "exec": "$HOME/.config/waybar/scripts/gpu.sh",
-    "format": "<span color='#76b900'>󰢮</span> {}",
+    "format": "<span color='#76b900' size='12.75pt' line_height='0.75' rise='-1pt'>󰢮</span>\u2002{}",
     "interval": 2,
     "on-click": "ghostty -e nvtop"
   },
 
   "memory": {
     "interval": 30,
-    "format": " {used:0.1f}G/{total:0.1f}G",
+    "format": "\u2002{used:0.1f}G/{total:0.1f}G",
     "tooltip-format": "Memory"
   },
 
@@ -134,7 +136,7 @@
 
   "custom/disk": {
     "exec": "$HOME/.config/waybar/scripts/disk.sh",
-    "format": "󰋊 {}",
+    "format": "󰋊\u2002{}",
     "return-type": "json",
     "interval": 30
   },
@@ -162,10 +164,10 @@
   },
   
   "pulseaudio": {
-    "format": "{icon} {volume}%",
+    "format": "{icon}\u2002{volume}%",
     "format-muted": "",
     "format-icons": {
-      "default": ["", "", " "]
+      "default": ["", "", ""]
     },
     "on-click": "pavucontrol"
   },

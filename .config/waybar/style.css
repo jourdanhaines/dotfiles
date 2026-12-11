@@ -80,6 +80,16 @@ window#waybar {
   margin-left: 0;
 }
 
+/* Sparkline + usage at its two-digit width; config centres the text, so 1->2 digits doesn't shift
+   anything and a single digit's spare width splits evenly either side */
+#cpu {
+  min-width: 68px;
+}
+
+#custom-cputemp {
+  padding-left: 1px;
+}
+
 /* Weather, day and time read as one phrase */
 #custom-weather {
   padding-right: 6px;
