@@ -22,7 +22,8 @@
 #memory,
 #custom-nvidia,
 #cpu,
-#custom-cputemp {
+#custom-cputemp,
+#custom-ramtemp {
   background-color: #1a1b26;
   padding: 0.3rem 0.7rem;
   margin: 5px 0px; /* 5px top/bottom margin, 0px left/right (base for individual control) */
@@ -44,19 +45,21 @@
   margin-right: 5px; /* Spacing after the uptime module */
 }
 
-/* cpu + cputemp join into one pill; cputemp's " {}" format supplies the gap */
-#cpu {
+/* Stat + temp pairs join into one pill; the temp's " {}" format supplies the gap */
+#cpu,
+#memory {
   margin-right: 0px;
   padding-right: 0px;
   border-top-right-radius: 0px;
   border-bottom-right-radius: 0px;
 }
 
-#custom-cputemp {
+#custom-cputemp,
+#custom-ramtemp {
   padding-left: 0px;
   border-top-left-radius: 0px;
   border-bottom-left-radius: 0px;
-  box-shadow: 3px 1px 3px rgba(0, 0, 0, 0.1); /* offset so the blur doesn't bleed onto #cpu */
+  box-shadow: 3px 1px 3px rgba(0, 0, 0, 0.1); /* offset so the blur doesn't bleed onto the left half */
 }
 
 /* Simple Hover effects for individual left modules - BRIGHTER COLOR */
@@ -193,7 +196,8 @@
 #custom-cputemp {
   color: #c6d0f5;
 }
-#custom-cputemp.critical {
+#custom-cputemp.critical,
+#custom-ramtemp.critical {
   color: #e78284;
 }
 

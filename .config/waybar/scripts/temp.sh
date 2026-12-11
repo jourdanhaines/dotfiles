@@ -1,12 +1,13 @@
 #!/bin/bash
-# Usage: temp.sh <cpu>
+# Usage: temp.sh <cpu|ram>
 # Emits waybar JSON: hottest current temp / max since boot across all sensors of that kind
 
 KIND="$1"
 case "$KIND" in
   cpu) DRIVER="k10temp"; CRIT="${TEMP_CRIT:-85}"; TITLE="CPU" ;;
+  ram) DRIVER="spd5118"; CRIT="${TEMP_CRIT:-55}"; TITLE="RAM" ;;
   *)
-    echo "usage: ${0##*/} <cpu>" >&2
+    echo "usage: ${0##*/} <cpu|ram>" >&2
     echo '{"text": "N/A", "tooltip": "Unknown sensor kind", "class": ""}'
     exit 0
     ;;
@@ -35,6 +36,7 @@ read_state() {
 label_for() {
   case "$KIND" in
     cpu) printf 'Tctl' ;;
+    ram) printf 'DIMM %s' "$1" ;;
   esac
 }
 
