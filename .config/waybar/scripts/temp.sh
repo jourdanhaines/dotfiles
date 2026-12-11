@@ -1,13 +1,14 @@
 #!/bin/bash
-# Usage: temp.sh <cpu|ram>
+# Usage: temp.sh <cpu|ram|ssd>
 # Emits waybar JSON: hottest current temp / max since boot across all sensors of that kind
 
 KIND="$1"
 case "$KIND" in
   cpu) DRIVER="k10temp"; CRIT="${TEMP_CRIT:-85}"; TITLE="CPU" ;;
   ram) DRIVER="spd5118"; CRIT="${TEMP_CRIT:-55}"; TITLE="RAM" ;;
+  ssd) DRIVER="nvme";    CRIT="${TEMP_CRIT:-70}"; TITLE="SSD" ;;
   *)
-    echo "usage: ${0##*/} <cpu|ram>" >&2
+    echo "usage: ${0##*/} <cpu|ram|ssd>" >&2
     echo '{"text": "N/A", "tooltip": "Unknown sensor kind", "class": ""}'
     exit 0
     ;;
@@ -32,13 +33,27 @@ read_state() {
   [[ "$v" =~ ^[0-9]{1,3}$ ]] && printf '%s' "$(( 10#$v ))"
 }
 
-# $1 = position in sorted device list (1-based)
+# $1 = position in sorted device list (1-based), $2 = hwmon dir, $3 = device name
 label_for() {
   case "$KIND" in
     cpu) printf 'Tctl' ;;
     ram) printf 'DIMM %s' "$1" ;;
+    ssd)
+      local model
+      model=$(tr -d '\000-\037' < "$2/device/model" 2>/dev/null)
+      model="${model#"${model%%[![:space:]]*}"}"
+      model="${model%"${model##*[![:space:]]}"}"
+      printf '%s' "$3${model:+ ($model)}"
+      # The controller dir holds its namespaces, e.g. nvme0/nvme0n1
+      [ -n "$ROOT_DISK" ] && [ -e "$2/device/$ROOT_DISK" ] && printf ' [system]'
+      ;;
   esac
 }
+
+# Drive hosting /, so the SSD tooltip can flag it
+ROOT_DISK=""
+[ "$KIND" = ssd ] && ROOT_DISK=$(lsblk -nsro NAME,TYPE "$(findmnt -nvo SOURCE /)" 2>/dev/null \
+  | awk '$2 == "disk" { print $1; exit }')
 
 # Carry over the max tracked by the old cpu-only script
 LEGACY=""
@@ -71,7 +86,7 @@ while read -r dev dir; do
 
   if [ -z "$HOTTEST" ] || (( cur > HOTTEST )); then HOTTEST=$cur; fi
   if [ -z "$MAX_ALL" ] || (( max > MAX_ALL )); then MAX_ALL=$max; fi
-  LINES+=$'\n'"$(label_for "$n"): ${cur}°C (max ${max}°C)"
+  LINES+=$'\n'"$(label_for "$n" "$dir" "$dev"): ${cur}°C (max ${max}°C)"
 done < <(printf '%s' "$DEVICES" | sort)
 
 if [ -z "$HOTTEST" ]; then

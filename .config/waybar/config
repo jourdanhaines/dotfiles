@@ -11,7 +11,9 @@
       "custom/cputemp",
       "custom/nvidia",
       "memory",
-      "custom/ramtemp"
+      "custom/ramtemp",
+      "custom/disk",
+      "custom/ssdtemp"
   ],
 
   "modules-center": ["clock", "custom/weather"],
@@ -103,6 +105,20 @@
 
   "custom/ramtemp": {
     "exec": "$HOME/.config/waybar/scripts/temp.sh ram",
+    "format": " {}",
+    "return-type": "json",
+    "interval": 5
+  },
+
+  "custom/disk": {
+    "exec": "$HOME/.config/waybar/scripts/disk.sh",
+    "format": "󰋊  {}",
+    "return-type": "json",
+    "interval": 30
+  },
+
+  "custom/ssdtemp": {
+    "exec": "$HOME/.config/waybar/scripts/temp.sh ssd",
     "format": " {}",
     "return-type": "json",
     "interval": 5

@@ -23,7 +23,9 @@
 #custom-nvidia,
 #cpu,
 #custom-cputemp,
-#custom-ramtemp {
+#custom-ramtemp,
+#custom-disk,
+#custom-ssdtemp {
   background-color: #1a1b26;
   padding: 0.3rem 0.7rem;
   margin: 5px 0px; /* 5px top/bottom margin, 0px left/right (base for individual control) */
@@ -47,7 +49,8 @@
 
 /* Stat + temp pairs join into one pill; the temp's " {}" format supplies the gap */
 #cpu,
-#memory {
+#memory,
+#custom-disk {
   margin-right: 0px;
   padding-right: 0px;
   border-top-right-radius: 0px;
@@ -55,7 +58,8 @@
 }
 
 #custom-cputemp,
-#custom-ramtemp {
+#custom-ramtemp,
+#custom-ssdtemp {
   padding-left: 0px;
   border-top-left-radius: 0px;
   border-bottom-left-radius: 0px;
@@ -197,7 +201,8 @@
   color: #c6d0f5;
 }
 #custom-cputemp.critical,
-#custom-ramtemp.critical {
+#custom-ramtemp.critical,
+#custom-ssdtemp.critical {
   color: #e78284;
 }
 
