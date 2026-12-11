@@ -8,6 +8,7 @@
       "hyprland/workspaces",
       "custom/uptime",
       "cpu",
+      "custom/cputemp",
       "custom/nvidia",
       "memory"
   ],
@@ -75,6 +76,14 @@
     "interval": 1,
     "format": "  {icon0}{icon1}{icon2}{icon3} {usage:>2}%",
     "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "on-click": "ghostty -e htop"
+  },
+
+  "custom/cputemp": {
+    "exec": "$HOME/.config/waybar/scripts/cputemp.sh",
+    "format": " {}",
+    "return-type": "json",
+    "interval": 2,
     "on-click": "ghostty -e htop"
   },
 
