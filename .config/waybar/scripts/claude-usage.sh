@@ -86,7 +86,7 @@ breakdown() {
     while IFS='|' read -r label pct reset; do
         [ -z "$label" ] && continue
         [ -n "$body" ] && body+=$'\n'
-        printf -v line '%s %3d%%' "$(pad "$label" 16)" "$pct"
+        printf -v line '%s %3s%%' "$(pad "$label" 16)" "$pct"
         body+="$(printf '%s' "$line" | esc)"
         [ -n "$reset" ] && body+=$'\n'"<span foreground='${DIM}'>  resets $(fmt_reset "$reset")</span>"
     done < <(jq -r '
@@ -95,7 +95,8 @@ breakdown() {
            elif .kind == "weekly_all" then "Weekly · all"
            elif .kind == "weekly_scoped" then "Weekly · \(.scope.model.display_name // "scoped")"
            else .kind end) as $label
-        | "\($label)|\(.percent // 0)|\(.resets_at // "")"' <<< "$json")
+        | (.percent | if type == "number" then round | tostring else "--" end) as $pct
+        | "\($label)|\($pct)|\(.resets_at // "")"' <<< "$json")
 
     local extra used limit currency
     extra=$(jq -r '
@@ -114,8 +115,9 @@ breakdown() {
 severity_class() {
     jq -r '
         [.limits[] | select(.kind == "weekly_all")
-         | (if .severity == "critical" or .percent >= 90 then 2
-            elif .severity == "warning" or .percent >= 75 then 1
+         | ((.percent | numbers | round) // 0) as $pct
+         | (if .severity == "critical" or $pct >= 90 then 2
+            elif .severity == "warning" or $pct >= 75 then 1
             else 0 end)]
         | max // 0
         | if . == 2 then "critical" elif . == 1 then "warning" else "normal" end' <<< "$1"
@@ -139,12 +141,17 @@ status() {
     fi
     json=$(<"$CACHE")
     local weekly
-    weekly=$(jq -r '[.limits[] | select(.kind == "weekly_all") | .percent][0] // 0' <<< "$json")
+    # Whole percent, matching the tooltip; empty when the limit or its percent is missing
+    weekly=$(jq -r '[.limits[] | select(.kind == "weekly_all") | .percent | numbers | round][0] // empty' <<< "$json")
     [ -z "$cls" ] && cls=$(severity_class "$json")
     local tip
     tip=$(breakdown "$json")
     [ "$cls" = "stale" ] && tip+=$'\n\n'"<span foreground='${DIM}'>$(printf '%s' "$FETCH_ERR" | esc)</span>"
-    emit "${weekly}%" "$tip" "$cls" "$weekly"
+    if [ -z "$weekly" ]; then
+        emit "--%" "$tip" "error" 0
+    else
+        emit "${weekly}%" "$tip" "$cls" "$weekly"
+    fi
 }
 
 notify() {
