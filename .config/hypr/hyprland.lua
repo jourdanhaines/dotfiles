@@ -407,3 +407,12 @@ hl.layer_rule({
     blur         = true,
     ignore_alpha = 0,
 })
+
+-- waybar: blur behind its tinted sections only, not the transparent gaps between them
+hl.layer_rule({
+    name  = "waybar",
+    match = { namespace = "waybar" },
+
+    blur         = true,
+    ignore_alpha = 0,
+})
