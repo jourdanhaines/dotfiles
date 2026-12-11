@@ -3,7 +3,7 @@
 # and uptime (refreshed each minute) as the tooltip. Exits once waybar stops reading.
 
 export TZ="${CLOCK_TZ:-Australia/Hobart}"
-UPTIME="${0%/*}/uptime.sh"
+UPTIME="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/uptime.sh"
 
 # Fork-free sleep: read -t on a pipe that never receives data
 exec {SLEEP_FD}<> <(:)
@@ -15,7 +15,10 @@ while :; do
   sec=${now%[.,]*}
   usec=${now#*[.,]}
   if (( sec != last )); then
-    (( last < 0 || sec / 60 != last / 60 )) && tip="Up $("$UPTIME")"
+    if (( last < 0 || sec / 60 != last / 60 )); then
+      up=$("$UPTIME" 2>/dev/null)
+      tip=${up:+Up $up}
+    fi
     printf -v hms '%(%H:%M:%S)T' "$sec"
     printf '{"text":"%s","tooltip":"%s"}\n' "$hms" "$tip" || exit 0
     last=$sec
