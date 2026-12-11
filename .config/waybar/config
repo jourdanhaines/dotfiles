@@ -36,7 +36,6 @@
   },
 
   "hyprland/window": {
-    "icon-size": 14,
     "format": "{title}",
     "max-length": 60,
     "separate-outputs": true
@@ -74,7 +73,6 @@
 
   // Seconds clock; one long-running feed per bar, tooltip shows uptime
   "custom/time": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/clock.sh",
     "return-type": "json",
     "format": "{}"
@@ -90,9 +88,7 @@
 
  },
 
-  // Custom and window modules reserve their unused app-icon height (24px by default); keep it under the text height
   "custom/cpuname": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/cpuname.sh",
     "interval": "once",
     "format": " {}",
@@ -109,7 +105,6 @@
   },
 
   "custom/cputemp": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh cpu",
     "format": "({})",
     "return-type": "json",
@@ -118,7 +113,6 @@
   },
 
     "custom/nvidia": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/gpu.sh",
     "format": "<span color='#76b900'>󰢮</span> {}",
     "interval": 2,
@@ -132,7 +126,6 @@
   },
 
   "custom/ramtemp": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh ram",
     "format": "({})",
     "return-type": "json",
@@ -140,7 +133,6 @@
   },
 
   "custom/disk": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/disk.sh",
     "format": "󰋊 {}",
     "return-type": "json",
@@ -148,7 +140,6 @@
   },
 
   "custom/ssdtemp": {
-    "icon-size": 14,
     "exec": "$HOME/.config/waybar/scripts/temp.sh ssd",
     "format": "({})",
     "return-type": "json",
@@ -156,7 +147,6 @@
   },
 
   "custom/claude": {
-    "icon-size": 14,
     "format": "{}",
     "return-type": "json",
     "interval": 300,
@@ -181,7 +171,6 @@
   },
 
   "tray": {
-    "icon-size": 14,
     "spacing": 10,
     "icons": {
         "Discord": " ",
@@ -208,7 +197,6 @@
   
 
   "custom/weather": {
-    "icon-size": 14,
     "format": "{}",
     "tooltip": false,
     "interval": 600,
